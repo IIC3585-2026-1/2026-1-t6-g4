@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demostración - Web Components Integrados</title>
+    <script src="components.js" defer></script>
+    <style>
+        /* DEFINICIÓN DE VARIABLES DE COLOR (THEMING) */
+        :root {
+            /* Variables generales (Modo Claro) */
+            --bg-body: #fafafa;
+            --text-primary: #333;
+            --text-secondary: #6c757d;
+            
+            --border-color: #dee2e6;
+            --card-bg: #fff;
+            --card-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            
+            --control-bg: #f8f9fa;
+            --control-hover-bg: #e9ecef;
+            
+            /* Color de acento para thumbs/checks */
+            --accent-color: #4CAF50;
+        }
+
+        /* Anulación de variables en Modo Oscuro */
+        body.dark-mode {
+            --bg-body: #1e1e1e;
+            --text-primary: #e0e0e0;
+            --text-secondary: #aaa;
+            
+            --border-color: #444;
+            --card-bg: #2d2d2d;
+            --card-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            
+            --control-bg: #333;
+            --control-hover-bg: #3a3a3a;
+            
+            /* Un verde más brillante para que se vea mejor */
+            --accent-color: #6fbf73;
+        }
+
+        /* Aplicar variables generales al cuerpo de la página */
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        /* Estilos globales para la página de demostración (usan variables) */
+        .section {
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            transition: background-color 0.3s;
+        }
+        h2 { border-bottom: 2px solid var(--border-color); padding-bottom: 10px; margin-top: 0; }
+        
+        /* Estilos CSS personalizados para probar la Card, usan variables para integrarse */
+        .custom-small {
+            --card-width: 150px;
+            --card-height: 100px;
+            --card-padding: 10px;
+            border: 2px solid var(--accent-color);
+        }
+        .custom-large {
+            --card-width: 300px;
+            --card-padding: 22px;
+            background-color: var(--control-hover-bg);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Web Components con Modo Oscuro</h1>
+
+    <div class="section">
+        <h2>1. Campo Numérico</h2>
+        <campo-numerico value="0"><strong>Suma:</strong></campo-numerico>
+        <br><br>
+        <campo-numerico value="10"><strong>Inicia en 10:</strong></campo-numerico>
+    </div>
+
+    <div class="section">
+        <h2>2. Slider</h2>
+        <mi-slider min="0" max="100" value="50" step="5" style="max-width: 300px;">
+            <mi-slider-label> 0&#8451;</mi-slider-label>
+            <mi-slider-label position="25"> 25&#8451;</mi-slider-label>
+            <mi-slider-label position="50">50&#8451;</mi-slider-label>
+            <mi-slider-label position="75">75&#8451;</mi-slider-label>
+            <mi-slider-label position="100">100&#8451;</mi-slider-label>
+        </mi-slider>
+        <br>
+        <mi-slider min="0" max="10" value="2" step="1" style="max-width: 200px;">
+            <mi-slider-label position="0">Min</mi-slider-label>
+            <mi-slider-label position="100">Max</mi-slider-label>
+        </mi-slider>
+    </div>
+
+    <div class="section">
+        <h2>3. Switch (Modo Oscuro Aquí)</h2>
+        <mi-switch checked>
+            <label>Aplicar Modo Oscuro:</label>
+            <span slot="checked-message">Activado</span>
+            <span slot="unchecked-message">Desactivado</span>
+        </mi-switch>
+    </div>
+
+    <div class="section">
+        <h2>4. Breadcrumb</h2>
+        <mi-breadcrumb>
+            <mi-breadcrumb-item href="#">Inicio</mi-breadcrumb-item>
+            <mi-breadcrumb-item href="#">Nivel Siguiente</mi-breadcrumb-item>
+            <mi-breadcrumb-item>Ubicación Actual</mi-breadcrumb-item>
+        </mi-breadcrumb>
+    </div>
+
+    <div class="section">
+        <h2>5. Acordeón</h2>
+        <mi-accordion style="max-width: 350px;">
+            <mi-accordion-item>
+                <span slot="heading">Ítem 1</span>
+                Contenido del panel uno
+            </mi-accordion-item>
+            <mi-accordion-item>
+                <span slot="heading">Ítem 2</span>
+                Contenido del panel 2
+            </mi-accordion-item>
+            <mi-accordion-item>
+                <span slot="heading">Ítem 3</span>
+                Contenido del panel 3
+            </mi-accordion-item>
+        </mi-accordion>
+    </div>
+
+    <div class="section">
+        <h2>6. Tarjeta (Controlada por CSS)</h2>
+        <div style="display: flex; gap: 20px;">
+            <mi-card class="custom-small">
+                Tarjeta Pequeña Integrada
+            </mi-card>
+            
+            <mi-card class="custom-large">
+                Tarjeta Grande con dimensiones independientes y estilos integrados.
+            </mi-card>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>7. Horizontal Scroll</h2>
+        <mi-horizontal-scroll>
+            <mi-card class="custom-small">Card 1</mi-card>
+            <mi-card class="custom-small">Card 2</mi-card>
+            <mi-card class="custom-small">Card 3</mi-card>
+            <mi-card class="custom-small">Card 4</mi-card>
+            <mi-card class="custom-small">Card 5</mi-card>
+            <mi-card class="custom-small">Card 6</mi-card>
+        </mi-horizontal-scroll>
+    </div>
+
+    <script>
+        // Seleccionamos el switch que controlará el Modo Oscuro
+        const switchOscuro = document.querySelector('mi-switch[checked]');
+        
+        // Creamos un MutationObserver para "vigilar" cuando cambia el atributo 'checked'
+        const observer = new MutationObserver((mutationsList) => {
+            for (let mutation of mutationsList) {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'checked') {
+                    // Alternar la clase 'dark-mode' en el cuerpo de la página
+                    document.body.classList.toggle('dark-mode', switchOscuro.hasAttribute('checked'));
+                }
+            }
+        });
+        
+        // Empezamos a vigilar el switch
+        observer.observe(switchOscuro, { attributes: true, attributeFilter: ['checked'] });
+        
+        // Establecer el estado inicial al cargar la página
+        document.body.classList.toggle('dark-mode', switchOscuro.hasAttribute('checked'));
+    </script>
+
+</body>
+</html>
